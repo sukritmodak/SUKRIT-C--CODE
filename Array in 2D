@@ -1,0 +1,134 @@
+#include <iostream>
+using namespace std;
+
+void printSpiral(int matrix[][4], int n, int m) {
+    int scol = 0, srow = 0;
+    int ecol = m-1, erow = n-1;
+
+    while(srow <= erow && scol <= ecol) {
+        //top
+        for(int j=scol; j<=ecol; j++) {
+            cout << matrix[srow][j] << " ";
+        }
+
+        //right
+        for(int i=srow+1; i<=erow; i++) {
+            cout << matrix[i][ecol] << " ";
+        }
+
+        //bottom
+        for(int j=ecol-1; j>=scol; j--) {
+            if(srow == erow) {
+                break;
+            }
+            cout << matrix[erow][j] << " ";
+        }
+
+        //left
+        for(int i=erow-1; i>=srow+1; i--) {
+            if(scol == ecol) {
+                break;
+            }
+            cout << matrix[i][scol] << " ";
+        }
+
+        srow++; scol++;
+        erow--; ecol--;
+    }
+    cout << endl;
+}
+
+void diagonalSum(int mat[][4], int n) { 
+    int sum = 0;
+
+    //O(n^2) approach
+    for(int i=0; i<n; i++) {
+        for(int j=0; j<n; j++) {
+            if(i == j) {
+                sum += mat[i][j];
+            } else if (i+j == n-1) {
+                sum += mat[i][j];
+            }
+        }
+    }
+    cout <<"O(N^2) code => sum = " << sum << endl;
+
+    //O(n) approach
+    sum = 0;
+    for(int i=0; i<n; i++) {
+        sum += mat[i][i];
+        if(n-1-i != i)
+            sum+= mat[i][n-1-i];
+    }
+    cout <<"O(N) code => sum = " << sum << endl;
+}
+
+bool search(int mat[][4], int n, int m, int key) {
+    int i=0, j=m-1;
+    while(i < n && j >= 0) {
+        if(mat[i][j] == key) {
+            cout << "found " << key << " at (" << i << "," << j << ")\n";
+            return true;
+        } else if(mat[i][j] > key) {
+            //go left
+            j--;
+        } else {
+            //go down (the comment originally said right, but it moves down row-wise)
+            i++;
+        }
+    }
+
+    cout << "key " << key << " NOT found\n";
+    return false;
+}
+
+void func(int (*ptr)[4]) {
+    cout << "0th row address: " << ptr << endl;
+    cout << "1st row address: " << (ptr+1) << endl;
+
+    cout << "0th row start: " << *ptr << endl;
+    cout << "1st row start: " << *(ptr+1) << endl;
+
+    //to get j=2 column in i=0 row
+    cout << "(0, 2) = " << *(*ptr+2) << endl;
+
+    //to get j=2 column in i=1 row
+    cout << "(1, 2) = " << *(*(ptr+1)+2) << endl;
+}
+
+int main() {
+    // Digits changed from sequential 1-16 to new random layout
+    int matrix[4][4] = {{21, 22, 23, 24}, 
+                        {25, 26, 27, 28},
+                        {29, 30, 31, 32},
+                        {33, 34, 35, 36}};
+
+    // Digits changed for the 3x4 matrix
+    int matrix2[3][4] = {{41, 42, 43, 44}, 
+                         {45, 46, 47, 48},
+                         {49, 50, 51, 52}};
+
+    cout << "Spiral Print 1: ";
+    printSpiral(matrix, 4, 4);
+    // Expected Output: 21 22 23 24 28 32 36 35 34 33 29 25 26 27 31 30
+
+    cout << "Spiral Print 2: ";
+    printSpiral(matrix2, 3, 4);
+
+    diagonalSum(matrix, 4);
+
+    // Row-wise and Column-wise sorted matrix updated with entirely new values
+    int mat[4][4] = {{11, 24, 32, 45}, 
+                     {16, 29, 38, 49},
+                     {22, 35, 44, 56},
+                     {30, 41, 52, 68}};
+
+    // Searching for an existing value and a non-existing value
+    search(mat, 4, 4, 35);
+    search(mat, 4, 4, 99);
+
+    cout << "\n--- Pointer & 2D Array Output ---\n";
+    func(matrix);
+    
+    return 0;    
+}
