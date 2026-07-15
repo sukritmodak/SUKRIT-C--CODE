@@ -1,0 +1,120 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// PAIR SUM (TWO SUM) FUNCTION
+// Finds two indices in a sorted array whose elements add up to the target.
+// Uses a highly optimized two-pointer approach moving inward.
+vector<int> twoSum(vector<int>& nums, int target) {
+    int st = 0, end = nums.size() - 1;
+    vector<int> ans;
+
+    while(st < end) {
+        int sum = nums[st] + nums[end];
+        if(sum == target) {
+            ans.push_back(st + 1); // Returns 1-based index numbering
+            ans.push_back(end + 1);
+            break;
+        } else if(sum > target) {
+            end--; // Total sum too high; reduce from the right side
+        } else {
+            st++;  // Total sum too low; increase from the left side
+        }
+    }
+    return ans;
+}
+
+int main() {
+    cout << "=====================================" << endl;
+    cout << "        SUKRIT'S CREATION            " << endl;
+    cout << "=====================================\n" << endl;
+
+    // --- PART 1: DYNAMIC MEMORY (HEAP) ---
+    
+    // Single Pointer Allocations
+    int *ptr = new int;
+    *ptr = 250; // Changed from 100
+    cout << "Single Heap Integer: " << *ptr << endl;
+    delete ptr; // Cleans up the space
+    
+    // 1D Dynamic Array
+    int size = 4; // Bypassing manual cin for quick execution tracing
+    int *arr = new int[size];
+    cout << "1D Heap Array elements: ";
+    for(int i = 0; i < size; i++) {
+        arr[i] = (i + 1) * 10; // Changed step multipliers
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+    delete[] arr; // Deallocates 1D array correctly
+
+    // 2D Dynamic Array
+    int rows = 3, cols = 3;
+    int **matrix = new int*[rows]; // Allocates array of row pointers
+    for(int i = 0; i < rows; i++) {
+        matrix[i] = new int[cols]; // Allocates individual row memory spaces
+    }
+
+    int counter = 10; // Changed digit initialization
+    cout << "2D Heap Matrix elements:\n";
+    for(int i = 0; i < rows; i++) {
+        for(int j = 0; j < cols; j++) {
+            matrix[i][j] = counter++;
+            cout << matrix[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    // Clean up 2D pointer heap matrix allocation safely (Fixed Bug)
+    for(int i = 0; i < rows; i++) {
+        delete[] matrix[i];
+    }
+    delete[] matrix;
+
+
+    // --- PART 2: VECTORS (DYNAMIC ARRAYS MADE EASY) ---
+
+    // Declaration Types
+    vector<int> vec1;             // Totally empty vector
+    vector<int> vec2 = {7, 8, 9}; // Pre-filled vector
+    vector<int> vec3(4, -5);      // Size of 4 elements, all initialized to -5
+
+    // Size vs Capacity Test
+    vector<int> vec = {10, 20, 30}; 
+    cout << "\nVector initial size: " << vec.size() << endl;       // Output: 3
+    cout << "Vector initial capacity: " << vec.capacity() << endl; // Output: 3
+
+    // Iterating vectors
+    cout << "Vector contents: ";
+    for(int i = 0; i < vec.size(); i++) {
+        cout << vec[i] << " ";
+    }
+    cout << endl;
+
+    // Growth check
+    vec.push_back(40); // Automatically doubles internal memory capacity
+    cout << "Capacity after pushing 1 element: " << vec.capacity() << endl; 
+
+    // 2D Vector (Vector of vectors)
+    // Dynamic lists inside another dynamic list (Renamed to avoid naming collision error)
+    vector<vector<int>> vecMatrix = {{10}, {20, 30}, {40, 50, 60}};
+
+    cout << "\n2D Vector Grid Print:\n";
+    for(int i = 0; i < vecMatrix.size(); i++) {
+        for(int j = 0; j < vecMatrix[i].size(); j++) {
+            cout << vecMatrix[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    // Test Two Sum functionality
+    vector<int> sortedInput = {2, 7, 11, 15};
+    int goal = 9;
+    vector<int> finalResult = twoSum(sortedInput, goal);
+    
+    if(!finalResult.empty()) {
+        cout << "\nTwo Sum Target found at positions: " << finalResult[0] << " and " << finalResult[1] << endl;
+    }
+
+    return 0;    
+}
