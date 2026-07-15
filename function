@@ -1,0 +1,94 @@
+#include <iostream>
+using namespace std;
+
+// 1. SIMPLE FUNCTION
+// Void means it does not return any value; it just prints text.
+void sayHello() {
+    cout << "Hello from Sukrit's Creation\n";
+}
+
+// 2. SUM FUNCTION (INTEGERS)
+// Takes two whole numbers, adds them, and returns the result.
+int sum(int a, int b) {
+    return a + b;
+}
+
+// 3. SUM FUNCTION (FLOATS) - FUNCTION OVERLOADING
+// Same name as above, but handles decimal numbers because the parameters are floats.
+float sum(float x, float y) {
+    return x + y;
+}
+
+// 4. PRODUCT FUNCTION
+// Takes two numbers and multiplies them (*).
+int prod(int a, int b) {
+    return a * b; // Fixed: Changed from a + b to a * b
+}
+
+// 5. EVEN OR ODD CHECK
+// Uses the modulo operator (%) to check the remainder when divided by 2.
+void evenOrOdd(int n) {
+    if(n % 2 == 0) {
+        cout << "Even\n";
+    } else {
+        cout << "Odd\n";
+    }
+}
+
+// 6. FACTORIAL CALCULATOR
+// Calculates n! (e.g., 5! = 1 * 2 * 3 * 4 * 5 = 120).
+int factorial(int n) {
+    int fact = 1;
+    for(int i=2; i<=n; i++) {
+        fact = fact * i;
+    }
+    return fact;
+}
+
+// 7. PRIME NUMBER CHECKER
+// Returns true if a number is only divisible by 1 and itself.
+// Loops up to the square root (i*i <= n) for maximum speed and efficiency.
+bool isPrime(int n) {
+    if(n == 0 || n == 1) {
+        return false; // 0 and 1 are never prime numbers
+    }
+    for (int i = 2; i*i <= n; i++) {
+        if(n % i == 0) {
+            return false; // Found a factor, so it is not prime
+        }
+    }
+    return true; // No factors found, it is prime
+}
+
+// 8. BINOMIAL COEFFICIENT (nCr)
+// Formula: n! / ((n-r)! * r!)
+// It reuses the factorial() function created in step 6.
+int binCoeff(int n, int r) {
+    return factorial(n) / (factorial(n-r) * factorial(r));
+}
+
+// 9. PRINT ALL PRIMES IN RANGE
+// Loops through numbers from 2 up to n, reusing isPrime() to print valid ones.
+void allPrimes(int n) {
+    for(int i=2; i<=n; i++) {
+        if(isPrime(i)) {
+            cout << i << " ";
+        }
+    }
+    cout << endl;
+}
+
+// MAIN FUNCTION - Execution starts here
+int main() {
+    sayHello();                     // Output: Hello from Apna College
+    cout << sum(1, 2) << endl;      // Output: 3
+    cout << sum(1.0f, 2.0f) << endl;// Output: 3
+    cout << prod(1, 2) << endl;     // Output: 2
+    evenOrOdd(25);                  // Output: Odd
+    cout << factorial(5) << endl;   // Output: 120
+    cout << isPrime(5) << endl;     // Output: 1 (which means true)
+    cout << binCoeff(4, 2) << endl; // Output: 6
+    allPrimes(15);                  // Output: 2 3 5 7 11 13 
+
+    return 0;
+}
