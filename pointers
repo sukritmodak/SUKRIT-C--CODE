@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+// Modified values for demonstration
+void passValue(int param) {
+    param = 7777; // Changed from 1000
+}
+
+//using Pointers
+void passReference(int *param) {
+    *param = 8888; // Changed from 1000
+}
+
+//using Reference Variable
+void passReference2(int &param) {
+    param = 9999; // Changed from 5000
+}
+
+int main() {
+    // --- SUKRIT'S CREATION ---
+    cout << "=====================================" << endl;
+    cout << "        SUKRIT'S CREATION            " << endl;
+    cout << "=====================================\n" << endl;
+
+    int a = 45; // Changed from 10
+    int *ptr = &a;
+    int **ptr2 = &ptr;
+
+    cout << &a << " = " << ptr << endl;
+    cout << &ptr << " = " << ptr2 << endl;
+
+    //Dereference Operator
+    cout << a << " = " << *ptr << " = " << *(&a) << endl;
+
+    *ptr = 60; // Changed from 20
+    cout << a << endl; // should be 60 now
+
+    //Null Pointer
+    float* nptr = NULL;
+    cout << nptr << endl;
+
+    //cout << *nptr; // Gives Segmentation Fault
+
+    //Pass by value
+    int x = 12; // Changed from 0
+    passValue(x);
+    cout << x << endl; // Remains 12
+
+    //Pass by reference
+    passReference(&x);
+    cout << x << endl; // Becomes 8888
+
+    //Reference Variable
+    int i = 14; // Changed from 5
+    int &j = i;
+    j++;
+    cout << i << endl; // Becomes 15
+
+    passReference2(x);
+    cout << x << endl; // Becomes 9999
+
+    return 0;
+}
