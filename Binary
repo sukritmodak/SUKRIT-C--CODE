@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+// 1. CONVERT BINARY TO DECIMAL Sukrit's Creation
+// Example: Input 101 (Binary) -> Output 5 (Decimal)
+void binToDecimal(int n) {
+    int res = 0;   // Stores the final decimal answer
+    int p = 1;     // Tracks powers of 2 (1, 2, 4, 8, 16...)
+    
+    while(n > 0) {
+        int lastDig = n % 10;   // Extracts the last digit (rightmost bit)
+        res += lastDig * p;     // Multiplies that digit by its current power of 2
+        p = p * 2;              // Doubles the power for the next position
+        n = n / 10;             // Removes the last digit from the number
+    }
+    cout << "Decimal form = " << res << "\n";
+}
+
+// 2. CONVERT DECIMAL TO BINARY
+// Example: Input 5 (Decimal) -> Output 101 (Binary)
+void decToBinary(int n) {
+    int res = 0;   // Stores the final binary answer
+    int p = 1;     // Tracks positional value in base 10 system (1, 10, 100, 1000...)
+    
+    while(n > 0) {
+        int rem = n % 2;        // Finds the remainder when divided by 2 (either 0 or 1)
+        res += rem * p;         // Places the remainder at the current decimal position
+        p = p * 10;             // Moves to the next position (tens, hundreds, etc.)
+        n = n / 2;              // Divides the number by 2 to process the next bit
+    }
+    cout << "Binary form = " << res << "\n";
+}
+
+int main() {
+    binToDecimal(101); // Runs binary conversion
+    decToBinary(5);    // Runs decimal conversion
+    return 0;
+}
