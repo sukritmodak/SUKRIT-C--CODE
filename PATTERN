@@ -1,0 +1,122 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 4;
+
+    // 1. Number Square Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n; j++) cout << i;
+        cout << endl;
+    }
+
+    // 2. Star Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=i; j++) cout << "*";
+        cout << endl;
+    }
+
+    // 3. Inverted Star Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n-i+1; j++) cout << "*";
+        cout << endl;
+    }
+
+    // 4. Half Pyramid Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=i; j++) cout << j;
+        cout << endl;
+    }
+
+    // 5. Character Pyramid Pattern
+    char ch = 'A';
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=i; j++) cout << ch++;
+        cout << endl;
+    }
+
+    // 6. Hollow Rectangle Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n; j++) {
+            if(i == 1 || i == n || j == 1 || j == n) cout << "*";
+            else cout << " ";
+        }
+        cout << endl;
+    }
+
+    // 7. Inverted & Rotated Half Pyramid
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n-i; j++) cout << " ";
+        for(int j=1; j<=i; j++) cout << "*";
+        cout << endl;
+    }
+
+    // 8. Floyd's Triangle Pattern
+    int num = 1;
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=i; j++) cout << num++ << " ";
+        cout << endl;
+    }
+
+    // 9. Diamond Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n-i; j++) cout << " ";
+        for(int j=1; j<=2*i-1; j++) cout << "*";
+        cout << endl;
+    }
+    for(int i=n; i>=1; i--) {
+        for(int j=1; j<=n-i; j++) cout << " ";
+        for(int j=1; j<=2*i-1; j++) cout << "*";
+        cout << endl;
+    }
+
+    // 10. Butterfly Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=i; j++) cout << "*";
+        for(int j=1; j<=2*(n-i); j++) cout << " ";
+        for(int j=1; j<=i; j++) cout << "*";
+        cout << endl;
+    }
+    for(int i=n; i>=1; i--) {
+        for(int j=1; j<=i; j++) cout << "*";
+        for(int j=1; j<=2*(n-i); j++) cout << " ";
+        for(int j=1; j<=i; j++) cout << "*";
+        cout << endl;
+    }
+
+    // 11. 0-1 Triangle Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=i; j++) {
+            if((i+j) % 2 == 0) cout << "1 ";
+            else cout << "0 ";
+        }
+        cout << endl;
+    }
+
+    // 12. Solid Rhombus Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n-i; j++) cout << " ";
+        for(int j=1; j<=n; j++) cout << "*";
+        cout << endl;
+    }
+
+    // 13. Palindromic Number Pattern
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n-i; j++) cout << " ";
+        for(int j=i; j>=1; j--) cout << j;
+        for(int j=2; j<=i; j++) cout << j;
+        cout << endl;
+    }
+
+    // 14. Chanderi Pattern (Hollow Rhombus Grid)
+    for(int i=1; i<=n; i++) {
+        for(int j=1; j<=n-i; j++) cout << " ";
+        for(int j=1; j<=n; j++) {
+            if(i == 1 || i == n || j == 1 || j == n) cout << "*";
+            else cout << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
