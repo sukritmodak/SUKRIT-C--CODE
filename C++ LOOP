@@ -1,0 +1,93 @@
+#include <iostream>
+using namespace std;
+
+// 1. Function to calculate the factorial of a number
+void printFactorial(int n) {
+    int fact = 1;
+    for (int i = 1; i <= n; i++) {
+        fact *= i; // Multiplies fact by i in each loop iteration
+    }
+    cout << "Factorial of " << n << " = " << fact << "\n";
+}
+
+// 2. Function to print the multiplication table of a number
+void printMultiplicationTable(int n) {
+    cout << "Multiplication Table of " << n << ": ";
+    for (int i = 1; i <= 10; i++) {
+        cout << (n * i) << " ";
+    }
+    cout << "\n";
+}
+
+// 3. Function to check if a number is an Armstrong Number
+void checkArmstrong(int n) {
+    int originalNum = n;
+    int cubeSum = 0;
+
+    // Extract digits one by one from right to left
+    while (n > 0) {
+        int lastDigit = n % 10;                  // Gets the last digit
+        cubeSum += (lastDigit * lastDigit * lastDigit); // Adds the cube of the digit
+        n /= 10;                                 // Removes the last digit
+    }
+
+    // Compare the sum of cubes with the original number
+    if (originalNum == cubeSum) {
+        cout << originalNum << " is an Armstrong number\n";
+    } else {
+        cout << originalNum << " is NOT an Armstrong number\n";
+    }
+}
+
+// 4. Function to find and print all prime numbers up to N
+void printPrimesUpToN(int N) {
+    cout << "Prime numbers up to " << N << ": ";
+    for (int i = 2; i <= N; i++) {
+        bool isPrime = true;
+
+        // Check if i has any factors from 2 up to its square root
+        for (int j = 2; j * j <= i; j++) {
+            if (i % j == 0) {
+                isPrime = false; // Found a factor, so it is not prime
+                break;           // Exit inner loop early to save time
+            }
+        }
+
+        if (isPrime) {
+            cout << i << " ";
+        }
+    }
+    cout << "\n";
+}
+
+// 5. Function to print the first N Fibonacci numbers
+void printFibonacci(int n) {
+    cout << "First " << n << " Fibonacci numbers: ";
+    
+    int first = 0, second = 1;
+    
+    // Print the first two starting numbers
+    cout << first << " " << second << " ";
+
+    // Loop starts from 2 because we already printed the first two numbers
+    for (int i = 2; i < n; i++) {
+        int next = first + second; // Calculate the next number
+        cout << next << " ";
+        
+        // Shift variables forward for the next iteration
+        first = second;
+        second = next;
+    }
+    cout << "\n";
+}
+
+int main() {
+    // Calling each task with clear, separate inputs
+    printFactorial(6);
+    printMultiplicationTable(8);
+    checkArmstrong(371);
+    printPrimesUpToN(15);
+    printFibonacci(10);
+
+    return 0;    
+}
